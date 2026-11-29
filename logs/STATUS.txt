@@ -1,0 +1,4 @@
+Translation = ok (1715712 bytes)
+SCIE = ok (1717248 bytes)
+CACO = ok (1730048 bytes)
+CACO + SCIE = ok (1730048 bytes)
