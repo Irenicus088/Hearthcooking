@@ -80,10 +80,30 @@ for i in range(len(L)):
 else:
     errors.append('Ui.cpp: no encontre Upper()')
 wr('Ui.cpp', L)
+# ---- HUD messages written in the code without Tr() ("That was burnt.", 0.8.2's "couldn't draw the kitchen"):
+# through the translation file like every other line (none of them is an error: older code may not have them)
+n_hud = 0
+HUDRX = re.compile(r'ShowHUDMessage\("((?:[^"\\]|\\.)*)"\)')
+for fn in sorted(os.listdir(D)):
+    if not fn.endswith('.cpp'):
+        continue
+    L = rd(fn)
+    hit = False
+    for i, l in enumerate(L):
+        new, k = HUDRX.subn(r'ShowHUDMessage(Lang::Tr("\1").c_str())', l)
+        if k:
+            L[i] = new
+            n_hud += k
+            hit = True
+    if hit:
+        if not any(l.strip() == '#include "Lang.h"' for l in L):
+            inc = [i for i, l in enumerate(L) if l.startswith('#include')][0]
+            L.insert(inc + 1, '#include "Lang.h"')
+        wr(fn, L)
 shutil.copy(os.path.join(HERE, 'HcCanon.h'), os.path.join(D, 'HcCanon.h'))
 if errors:
     print('ERRORES:')
     for e in errors:
         print('  ', e)
     sys.exit(1)
-print('aplicado: nombres %d, mayusculas %d' % (n_low, n_cs))
+print('aplicado: nombres %d, mayusculas %d, avisos %d' % (n_low, n_cs, n_hud))

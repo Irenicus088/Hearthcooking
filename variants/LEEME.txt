@@ -1,17 +1,23 @@
-Variantes de compatibilidad de Hearthcooking (JU4N73RR4)
+Variantes de Hearthcooking (JU4N73RR4) - desde Hearthcooking 2.0 (0.8.x)
 
 Qué hay acá
-- es\                    los archivos de la traducción al español (se copian sobre el código de EvoDube)
+- canon_patch.py         nombres en español para las reglas de la cocina (hc::Canon, usa HcCanon.h) + mayúsculas
+                         con tilde + los avisos en pantalla que el autor escribe sin Tr() pasan por el archivo de
+                         traducción ("That was burnt.", "Hearthcooking couldn't draw the kitchen here...")
+- HcCanon.h              las palabras en español -> inglés
 - scie_patch.py          parche SCIE (cuenta y gasta lo de los contenedores de SCIE)
-- caco_patch.py          parche CACO (necesita caco_porciones.cpp.txt al lado)
+- caco_patch.py          parche CACO (necesita caco_porciones.cpp.txt al lado). Desde 0.8.3 lee [CACO] Patch con el
+                         lector de ini del propio Hearthcooking (Config::IniFile)
 - caco_porciones.cpp.txt el código de las porciones de CACO
 
 Cómo se arman
-Actions > variants > Run workflow. "base" = el commit de EvoDube del que se parte (0.7.6 = 1dc937d).
-Arma 6 DLL (EN/ES x SCIE, CACO, CACO + SCIE) y las deja en la rama "variants", cada una en su carpeta,
+Actions > variants > Run workflow. "base" = el commit de EvoDube del que se parte.
+  2.0 = e697b9d    2.1 = 45f543b (0.8.5)
+Arma 4 DLL (Translation, SCIE, CACO, CACO + SCIE) y las deja en la rama "variants", cada una en su carpeta,
 con los registros en logs\ y el resultado en logs\STATUS.txt.
 
 Cuando EvoDube actualiza
-1. Sync fork en GitHub.
-2. Actualizar es\ con la traducción nueva (y los scripts si hace falta).
-3. Run workflow con el commit nuevo de EvoDube como base.
+NO usar "Sync fork" (el workflow trae solo el código de EvoDube con git fetch).
+1. Subir acá los scripts nuevos si Claude los cambió.
+2. Run workflow con el commit nuevo de EvoDube como base.
+3. Avisar a Claude para armar los zips (traducción y FOMOD).

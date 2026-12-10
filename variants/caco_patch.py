@@ -35,6 +35,13 @@ HELP = '''		// CACO (Complete Alchemy & Cooking Overhaul) loaded and the patch o
 		}
 
 		Role RoleOf('''
+# 0.8.3+: Hearthcooking reads its INI as a file (Config::IniFile), not through Windows' INI calls that INI cache mods
+# intercept: the [CACO] Patch switch goes the same way
+if os.path.exists(os.path.join(d, 'Config.h')) and 'IniFile()' in rd('Config.h'):
+    HELP = HELP.replace('::GetPrivateProfileIntA("CACO", "Patch", 1, "Data\\\\SKSE\\\\Plugins\\\\Hearthcooking.ini") != 0',
+                        'Config::IniFile().GetInt("CACO", "Patch", 1) != 0')
+    if '#include "Config.h"' not in R:
+        R = R.replace('#include "Lang.h"', '#include "Lang.h"\n#include "Config.h"', 1)
 R = rep(R, '\t\tRole RoleOf(', HELP, 'RoleOf')
 R = rep(R, 'if (Has(low, { "flour", "butter", "milk", "egg", "yeast", "water", "lard", "sack" })) {',
            'if (Has(low, { "flour", "butter", "milk", "egg", "yeast", "water", "lard", "sack" }) || (CacoPatch() && Has(low, { "dough" }))) {',
