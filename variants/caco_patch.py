@@ -9,6 +9,9 @@
 #     generico en vez de quedar invisible (esto vale con o sin CACO).
 #  4. Porciones de CACO (necesita caco_porciones.cpp.txt en la misma carpeta): ver el bloque 4 mas abajo.
 #  5. Recetas repetidas (una con saco/sal/botella entera y otra con porciones): queda la de porciones. Bloque 5.
+#  6. Recetas largas: la cocina pone como maximo 10 cosas en la mesa, en el orden de la receta, y las que no entraban no
+#     aparecian (15 uvas de jazbay tapaban la masa y la mantequilla). Ahora cada ingrediente tiene al menos un lugar y el
+#     resto se reparte segun la cantidad. Vale con o sin CACO; una receta de 10 o menos queda igual que antes.
 import sys, os
 d = sys.argv[1]
 def rd(f): return open(os.path.join(d, f), encoding='utf-8', newline='').read()
@@ -144,6 +147,48 @@ C = rep(C, '''			const auto id = Scene::Add(a_u.model);
 				return -1;
 			}
 			if (g_recipe && a_u.ing >= 0''', 'AddUnitMesh')
+# 6. Los lugares de la mesa, repartidos
+C = rep(C, '''			g_units.clear();
+			for (int i = 0; i < static_cast<int>(g_recipe->ings.size()); ++i) {
+''', '''			g_units.clear();
+			// the table's places shared out: every ingredient gets one, then the ones there are more of. (Filled in the
+			// recipe's order, 15 grapes took every place, and the dough and the butter after them never showed.)
+			std::vector<int> places(g_recipe->ings.size(), 0);
+			{
+				constexpr int kRoom = 12;  // (three full columns on the cloth: for a recipe of more than ten different things)
+				int kinds = 0;
+				for (const auto& in : g_recipe->ings) {
+					kinds += in.role != Role::Salt && in.count > 0;
+				}
+				const int most = (std::clamp)(kinds, kMaxUnits, kRoom);
+				int       used = 0;
+				for (std::size_t k = 0; k < places.size() && used < most; ++k) {
+					if (g_recipe->ings[k].role != Role::Salt && g_recipe->ings[k].count > 0) {
+						places[k] = 1;
+						++used;
+					}
+				}
+				while (used < most) {
+					int    to = -1;
+					double need = 0.0;
+					for (std::size_t k = 0; k < places.size(); ++k) {
+						if (places[k] > 0 && places[k] < g_recipe->ings[k].count) {
+							if (const double n = static_cast<double>(g_recipe->ings[k].count) / places[k]; n > need) {
+								need = n;
+								to = static_cast<int>(k);
+							}
+						}
+					}
+					if (to < 0) {
+						break;  // everything the recipe asks for is out
+					}
+					++places[to];
+					++used;
+				}
+			}
+			for (int i = 0; i < static_cast<int>(g_recipe->ings.size()); ++i) {
+''', 'BuildUnits (lugares)')
+C = rep(C, 'for (int c = 0; c < in.count && static_cast<int>(g_units.size()) < kMaxUnits; ++c) {', 'for (int c = 0; c < places[i]; ++c) {', 'BuildUnits (cantidad)')
 wr('Cook.cpp', C)
 
 H = rd('Scene.h')

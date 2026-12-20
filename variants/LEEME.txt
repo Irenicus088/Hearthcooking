@@ -8,11 +8,12 @@ Qué hay acá
 - scie_patch.py          parche SCIE (cuenta y gasta lo de los contenedores de SCIE)
 - caco_patch.py          parche CACO (necesita caco_porciones.cpp.txt al lado). Desde 0.8.3 lee [CACO] Patch con el
                          lector de ini del propio Hearthcooking (Config::IniFile)
+                         Desde la 2.3: recetas de más de 10 cosas, cada ingrediente aparece al menos una vez en la mesa
 - caco_porciones.cpp.txt el código de las porciones de CACO
 
 Cómo se arman
 Actions > variants > Run workflow. "base" = el commit de EvoDube del que se parte.
-  2.0 = e697b9d    2.1 = 45f543b (0.8.5)
+  2.0 = e697b9d    2.1 = 45f543b (0.8.5)    2.3 = e117070 (0.8.7)
 Arma 4 DLL (Translation, SCIE, CACO, CACO + SCIE) y las deja en la rama "variants", cada una en su carpeta,
 con los registros en logs\ y el resultado en logs\STATUS.txt.
 
