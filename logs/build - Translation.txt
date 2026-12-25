@@ -1,0 +1,696 @@
+CMake is re-running because D:/a/Hearthcooking/Hearthcooking/build/CMakeFiles/generate.stamp is out-of-date.
+  the file 'D:/a/Hearthcooking/Hearthcooking/CMakeLists.txt'
+  is newer than 'D:/a/Hearthcooking/Hearthcooking/build/CMakeFiles/generate.stamp.depend'
+  result='-1'
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+Detecting compiler hash for triplet x64-windows-static-md...
+Compiler found: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+    directxmath:x64-windows-static-md@2025-04-03
+    directxtk:x64-windows-static-md@2025-10-27
+    fmt:x64-windows-static-md@12.1.0
+    imgui[core,dx11-binding]:x64-windows-static-md@1.91.9
+    nlohmann-json:x64-windows-static-md@3.12.0#1
+    rapidcsv:x64-windows-static-md@8.90
+    simpleini:x64-windows-static-md@4.25
+    spdlog:x64-windows-static-md@1.16.0
+    toml11:x64-windows-static-md@4.4.0
+  * vcpkg-cmake:x64-windows@2024-04-23
+  * vcpkg-cmake-config:x64-windows@2024-05-23
+    xbyak:x64-windows-static-md@7.28
+The DirectXMath package provides CMake targets:
+
+    find_package(directxmath CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE Microsoft::DirectXMath)
+
+The DirectX Tool Kit for DX11 package provides CMake targets:
+
+    find_package(directxtk CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE Microsoft::DirectXTK)
+
+The package fmt provides CMake targets:
+
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt)
+
+    # Or use the header-only version
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt-header-only)
+
+imgui provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(imgui CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE imgui::imgui)
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+    
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+rapidcsv is header-only and can be used from CMake via:
+
+  find_path(RAPIDCSV_INCLUDE_DIRS "rapidcsv.h")
+  target_include_directories(main PRIVATE ${RAPIDCSV_INCLUDE_DIRS})
+
+simpleini is header-only and can be used from CMake via:
+
+  find_path(SIMPLEINI_INCLUDE_DIRS "ConvertUTF.c")
+  target_include_directories(main PRIVATE ${SIMPLEINI_INCLUDE_DIRS})
+
+The package spdlog provides CMake targets:
+
+    find_package(spdlog CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE spdlog::spdlog)
+
+    # Or use the header-only version
+    find_package(spdlog CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE spdlog::spdlog_header_only)
+
+toml11 provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(toml11 CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE toml11::toml11)
+
+xbyak provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(xbyak CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE xbyak::xbyak)
+
+All requested installations completed successfully in: 229 us
+-- Running vcpkg install - done
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.20348.
+Options:
+	Enable Xbyak: OFF
+	Enable Patch Safety Checks: ON
+	Enable Skyrim SE: ON
+	Enable Skyrim AE: ON
+	Enable Skyrim VR: OFF
+	Build Tests: OFF
+Parsing commonlibsse_plugin_version 0.8.12
+Setting minor version to 8
+Setting patch version to 12
+Parsing ADD_COMMONLIBSSE_PLUGIN_MINIMUM_SKSE_VERSION 0
+-- Configuring done (5.3s)
+-- Generating done (0.4s)
+-- Build files have been written to: D:/a/Hearthcooking/Hearthcooking/build
+
+  1>Checking Build System
+  Building Custom Rule D:/a/Hearthcooking/Hearthcooking/extern/CommonLibSSE-NG/CMakeLists.txt
+  cmake_pch.cxx
+  IDDB.cpp
+  Module.cpp
+  Offset2ID.cpp
+  Relocation.cpp
+  Verify.cpp
+  Version.cpp
+  REX.cpp
+  W32.cpp
+  AIFormulas.cpp
+  AIProcess.cpp
+  AITimer.cpp
+  ActiveEffect.cpp
+  ActiveEffectFactory.cpp
+  Actor.cpp
+  ActorEquipManager.cpp
+  ActorKill.cpp
+  ActorValueList.cpp
+  ActorValueOwner.cpp
+  AddCallbackVisitor.cpp
+  AnimationClipDataSingleton.cpp
+  Generating Code...
+  Compiling...
+  AnimationSystemUtils.cpp
+  ArmorRatingVisitor.cpp
+  ArmorRatingVisitorBase.cpp
+  Array.cpp
+  AutoVanityState.cpp
+  BGSAcousticSpace.cpp
+  BGSAttackData.cpp
+  BGSAutoWater.cpp
+  BGSBaseAlias.cpp
+  BGSBipedObjectForm.cpp
+  BGSColorForm.cpp
+  BGSConstructibleObject.cpp
+  BGSCreatedObjectManager.cpp
+  BGSDebris.cpp
+  BGSDecalNode.cpp
+  BGSDefaultObjectManager.cpp
+  BGSDistantObjectBlock.cpp
+  BGSDistantTreeBlock.cpp
+  BGSEntryPointFunctionDataActivateChoice.cpp
+  BGSEntryPointPerkEntry.cpp
+  Generating Code...
+  Compiling...
+  BGSFootstepManager.cpp
+  BGSHeadPart.cpp
+  BGSIdleCollection.cpp
+  BGSKeyword.cpp
+  BGSKeywordForm.cpp
+  BGSListForm.cpp
+  BGSLocation.cpp
+  BGSOpenCloseForm.cpp
+  BGSPerkEntry.cpp
+  BGSPerkRankArray.cpp
+  BGSRefAlias.cpp
+  BGSSaveLoadManager.cpp
+  BGSSkillPerkTreeNode.cpp
+  BGSSoundCategory.cpp
+  BGSStoryTeller.cpp
+  BGSTerrainChunk.cpp
+  BGSTerrainManager.cpp
+  BSAtomic.cpp
+  BSAudioManager.cpp
+  BSCompoundFrustum.cpp
+  Generating Code...
+  Compiling...
+  BSCubeMapCamera.cpp
+  BSCullingProcess.cpp
+  BSDirectInputManager.cpp
+  BSDismemberSkinInstance.cpp
+  BSEffectShaderData.cpp
+  BSExtraData.cpp
+  BSFaceGenAnimationData.cpp
+  BSFaceGenKeyframeMultiple.cpp
+  BSFaceGenNiNode.cpp
+  BSFadeNode.cpp
+  BSFixedString.cpp
+  BSGameSound.cpp
+  BSGeometry.cpp
+  BSHandleRefObject.cpp
+  BSIStream.cpp
+  BSImagespaceShader.cpp
+  BSInputDevice.cpp
+  BSInputDeviceFactory.cpp
+  BSInputDeviceManager.cpp
+  BSInputEventQueue.cpp
+  Generating Code...
+  Compiling...
+  BSInstanceTriShape.cpp
+  BSInvMarker.cpp
+  BSLeafAnimNode.cpp
+  BSLightingShaderMaterialBase.cpp
+  BSLightingShaderProperty.cpp
+  BSModelDB.cpp
+  BSMultiBoundNode.cpp
+  BSMultiStreamInstanceTriShape.cpp
+  BSOcclusionPlane.cpp
+  BSOpenVR.cpp
+  BSPCGamepadDeviceHandler.cpp
+  BSParticleSystemManager.cpp
+  BSPathingLocation.cpp
+  BSPathingRequest.cpp
+  BSPointerHandle.cpp
+  BSPortalGraph.cpp
+  BSPortalGraphEntry.cpp
+  BSProceduralLightningController.cpp
+  BSProceduralLightningTasklet.cpp
+  BSResourceNiBinaryStream.cpp
+  Generating Code...
+  Compiling...
+  BSResponse.cpp
+  BSScaleformManager.cpp
+  BSScaleformTranslator.cpp
+  BSSceneGraph.cpp
+  BSScriptObjectBindPolicy.cpp
+  BSShaderAccumulator.cpp
+  BSShaderProperty.cpp
+  BSShaderTextureSet.cpp
+  BSSoundHandle.cpp
+  BSStringPool.cpp
+  BSSystemFileStorage.cpp
+  BSTArray.cpp
+  BSTCreateFactoryManager.cpp
+  BSTask.cpp
+  BSTempNodeManager.cpp
+  BSTreeNode.cpp
+  BSUIMessageData.cpp
+  BSValueNode.cpp
+  BSVisit.cpp
+  BSVolumetricLightingTextureSize.cpp
+  Generating Code...
+  Compiling...
+  BSWin32KeyboardDevice.cpp
+  BSWin32SaveDataSystemUtility.cpp
+  BSWindModifier.cpp
+  BSXAudio2GameSound.cpp
+  BSXFlags.cpp
+  BarterMenu.cpp
+  BeamProjectile.cpp
+  BipedAnim.cpp
+  BleedoutCameraState.cpp
+  BookMenu.cpp
+  BooksRead.cpp
+  VolumetricLightingDescriptor.cpp
+  bhkCharProxyController.cpp
+  bhkCollisionFilter.cpp
+  bhkRigidBody.cpp
+  CFilter.cpp
+  Calendar.cpp
+  ChainExplosion.cpp
+  Character.cpp
+  ChestsLooted.cpp
+  Generating Code...
+  Compiling...
+  ChildSelectorBase.cpp
+  CollisionLayers.cpp
+  Color.cpp
+  ColorUtil.cpp
+  CombatAcquireItem.cpp
+  CombatAimController.cpp
+  CombatAnimation.cpp
+  CombatBehavior.cpp
+  CombatBehaviorAccessors.cpp
+  CombatBehaviorAcquireItem.cpp
+  CombatBehaviorAcquireResource.cpp
+  CombatBehaviorAdvance.cpp
+  CombatBehaviorBackoff.cpp
+  CombatBehaviorBlock.cpp
+  CombatBehaviorBlockAttack.cpp
+  CombatBehaviorChildSelector.cpp
+  CombatBehaviorCircle.cpp
+  CombatBehaviorCircleDistant.cpp
+  CombatBehaviorContext.cpp
+  CombatBehaviorContextAcquireWeapon.cpp
+  Generating Code...
+  Compiling...
+  CombatBehaviorContextBlock.cpp
+  CombatBehaviorContextCloseMovement.cpp
+  CombatBehaviorContextDodgeThreat.cpp
+  CombatBehaviorContextFlankingMovement.cpp
+  CombatBehaviorContextFlee.cpp
+  CombatBehaviorContextMagic.cpp
+  CombatBehaviorContextMelee.cpp
+  CombatBehaviorContextRangedMovement.cpp
+  CombatBehaviorContextSearch.cpp
+  CombatBehaviorContextShout.cpp
+  CombatBehaviorController.cpp
+  CombatBehaviorDodgeThreat.cpp
+  CombatBehaviorDynamicConditionalNode.cpp
+  CombatBehaviorEquipContext.cpp
+  CombatBehaviorFallback.cpp
+  CombatBehaviorFallbackSelector.cpp
+  CombatBehaviorFallbackToRanged.cpp
+  CombatBehaviorFindWeapon.cpp
+  CombatBehaviorIdle.cpp
+  CombatBehaviorParallel.cpp
+  Generating Code...
+  Compiling...
+  CombatBehaviorPause.cpp
+  CombatBehaviorRepeat.cpp
+  CombatBehaviorReposition.cpp
+  CombatBehaviorResource.cpp
+  CombatBehaviorSequence.cpp
+  CombatBehaviorSpawnParallel.cpp
+  CombatBehaviorStack.cpp
+  CombatBehaviorSurround.cpp
+  CombatBehaviorThread.cpp
+  CombatBehaviorTree.cpp
+  CombatBehaviorTreeLinkNode.cpp
+  CombatBehaviorTreeManager.cpp
+  CombatBehaviorTreeNode.cpp
+  CombatBehaviorTreeNodeEvaluateFunction.cpp
+  CombatBehaviorTreeNodeObject.cpp
+  CombatBehaviorTreeRootNode.cpp
+  CombatBehaviorTreeUtils.cpp
+  CombatBehaviorTrees.cpp
+  CombatBlackboard.cpp
+  CombatBlackboardFlag.cpp
+  Generating Code...
+  Compiling...
+  CombatBlackboardManager.cpp
+  CombatController.cpp
+  CombatGroup.cpp
+  CombatInventory.cpp
+  CombatPath.cpp
+  CombatState.cpp
+  CombatTargetLocation.cpp
+  CombatTargetLocationSearch.cpp
+  CombatTargetLocationSearchResult.cpp
+  CombatThreat.cpp
+  CommandTable.cpp
+  ConditionalChildSelector.cpp
+  ConeProjectile.cpp
+  Console.cpp
+  ConsoleLog.cpp
+  ContainerItemExtra.cpp
+  ContainerMenu.cpp
+  ControlMap.cpp
+  CriticalHit.cpp
+  DisarmedEvent.cpp
+  Generating Code...
+  Compiling...
+  DragonCameraState.cpp
+  DragonSoulsGained.cpp
+  Effect.cpp
+  EffectSetting.cpp
+  EnchantConstructMenu.cpp
+  Explosion.cpp
+  ExtraAliasInstanceArray.cpp
+  ExtraAshPileRef.cpp
+  ExtraCanTalkToPlayer.cpp
+  ExtraCannotWear.cpp
+  ExtraCharge.cpp
+  ExtraContainerChanges.cpp
+  ExtraCount.cpp
+  ExtraDataList.cpp
+  ExtraEnchantment.cpp
+  ExtraEncounterZone.cpp
+  ExtraForcedTarget.cpp
+  ExtraHealth.cpp
+  ExtraHotkey.cpp
+  ExtraLevCreaModifier.cpp
+  Generating Code...
+  Compiling...
+  ExtraLightData.cpp
+  ExtraLinkedRef.cpp
+  ExtraLock.cpp
+  ExtraMissingLinkedRefIDs.cpp
+  ExtraNorthRotation.cpp
+  ExtraOwnership.cpp
+  ExtraPoison.cpp
+  ExtraRank.cpp
+  ExtraReferenceHandle.cpp
+  ExtraSoul.cpp
+  ExtraTextDisplayData.cpp
+  ExtraUniqueID.cpp
+  FindMaxMagnitudeVisitor.cpp
+  FirstPersonState.cpp
+  FormTypes.cpp
+  FurnitureCameraState.cpp
+  FxDelegate.cpp
+  FxDelegateArgs.cpp
+  GAtomic.cpp
+  GFxLoader.cpp
+  Generating Code...
+  Compiling...
+  GFxLog.cpp
+  GFxMovie.cpp
+  GFxMovieDataDef.cpp
+  GFxMovieDef.cpp
+  GFxMovieView.cpp
+  GFxRenderConfig.cpp
+  GFxResource.cpp
+  GFxResourceID.cpp
+  GFxResourceKey.cpp
+  GFxState.cpp
+  GFxStateBag.cpp
+  GFxTranslator.cpp
+  GFxValue.cpp
+  GFxWStringBuffer.cpp
+  GFxWWHelper.cpp
+  GMemory.cpp
+  GMemoryHeap.cpp
+  GRefCountImpl.cpp
+  GRefCountNTSImpl.cpp
+  GRenderer.cpp
+  Generating Code...
+  Compiling...
+  GStd.cpp
+  GString.cpp
+  GViewport.cpp
+  GameSettingCollection.cpp
+  GetWornMaskVisitor.cpp
+  GiftMenu.cpp
+  HUDMeter.cpp
+  HUDObject.cpp
+  Hazard.cpp
+  HeapBlock.cpp
+  HeldStateHandler.cpp
+  HorseCameraState.cpp
+  hkBaseTypes.cpp
+  hkReferencedObject.cpp
+  hkStringPtr.cpp
+  hkVector4.cpp
+  hkbBehaviorGraph.cpp
+  hkbBehaviorGraphData.cpp
+  hkbVariableValueSet.cpp
+  hkpAabbPhantom.cpp
+  Generating Code...
+  Compiling...
+  hkpAddModifierUtil.cpp
+  hkpBroadPhase.cpp
+  hkpCdBody.cpp
+  hkpCharacterProxyListener.cpp
+  hkpCharacterRigidBody.cpp
+  hkpMaterial.cpp
+  hkpProperty.cpp
+  hkpResponseModifier.cpp
+  hkpRigidBody.cpp
+  hkpShapePhantom.cpp
+  hkpWorldObject.cpp
+  IAnimationGraphManagerHolder.cpp
+  IFormFactory.cpp
+  IFunction.cpp
+  IHandlerFunctor.cpp
+  IMemoryStore.cpp
+  IMenu.cpp
+  IMovementState.cpp
+  INIPrefSettingCollection.cpp
+  INISettingCollection.cpp
+  Generating Code...
+  Compiling...
+  IObjectHandlePolicy.cpp
+  IStackCallbackFunctor.cpp
+  IVirtualMachine.cpp
+  IngredientItem.cpp
+  InputEvent.cpp
+  InterfaceStrings.cpp
+  Inventory.cpp
+  Inventory3DManager.cpp
+  InventoryChanges.cpp
+  InventoryEntryData.cpp
+  ItemCrafted.cpp
+  ItemHarvested.cpp
+  ItemList.cpp
+  ItemsPickpocketed.cpp
+  LevelIncrease.cpp
+  LoadedReferenceCollection.cpp
+  LocalMapCamera.cpp
+  Location.cpp
+  LocationCleared.cpp
+  LocationDiscovery.cpp
+  Generating Code...
+  Compiling...
+  LockpickingMenu.cpp
+  LooseFileStream.cpp
+  MagicCaster.cpp
+  MagicFavorites.cpp
+  MagicFormulas.cpp
+  MagicItem.cpp
+  MagicItemDataCollector.cpp
+  MagicItemList.cpp
+  MagicSystem.cpp
+  MagicTarget.cpp
+  MagicUtilities.cpp
+  Main.cpp
+  MaterialIDs.cpp
+  MemoryPage.cpp
+  MenuControls.cpp
+  MenuCursor.cpp
+  MenuEventHandler.cpp
+  MessageBoxMenu.cpp
+  Misc.cpp
+  MissileProjectile.cpp
+  Generating Code...
+  Compiling...
+  MovementControllerNPC.cpp
+  NativeFunctionBase.cpp
+  NextChildSelector.cpp
+  NiAVObject.cpp
+  NiAlphaProperty.cpp
+  NiAnimationKey.cpp
+  NiBackToFrontAccumulator.cpp
+  NiBinaryExtraData.cpp
+  NiBinaryStream.cpp
+  NiBooleanExtraData.cpp
+  NiCamera.cpp
+  NiColor.cpp
+  NiColorData.cpp
+  NiColorKey.cpp
+  NiControllerManager.cpp
+  NiControllerSequence.cpp
+  NiCullingProcess.cpp
+  NiExtraData.cpp
+  NiFloatData.cpp
+  NiFloatExtraData.cpp
+  Generating Code...
+  Compiling...
+  NiFloatKey.cpp
+  NiFloatsExtraData.cpp
+  NiGeometry.cpp
+  NiIntegerExtraData.cpp
+  NiIntegersExtraData.cpp
+  NiInterpolator.cpp
+  NiMath.cpp
+  NiMatrix3.cpp
+  NiMemManager.cpp
+  NiNode.cpp
+  NiObject.cpp
+  NiObjectNET.cpp
+  NiParticleSystem.cpp
+  NiPick.cpp
+  NiPoint2.cpp
+  NiPoint3.cpp
+  NiQuaternion.cpp
+  NiRefObject.cpp
+  NiSkinInstance.cpp
+  NiStringsExtraData.cpp
+  Generating Code...
+  Compiling...
+  NiSystem.cpp
+  NiTCollection.cpp
+  NiTexture.cpp
+  NiTimeController.cpp
+  NiTransform.cpp
+  NiTriShape.cpp
+  Object.cpp
+  ObjectTypeInfo.cpp
+  ObjectTypes.cpp
+  ObjectiveState.cpp
+  PackUnpack.cpp
+  PackedInstructionStream.cpp
+  PlayerCamera.cpp
+  PlayerCameraTransitionState.cpp
+  PlayerCharacter.cpp
+  PlayerControls.cpp
+  PlayerInputHandler.cpp
+  PriorityChildSelector.cpp
+  ProcessLists.cpp
+  Projectile.cpp
+  Generating Code...
+  Compiling...
+  QuestStatus.cpp
+  RaceSexMenu.cpp
+  RandomValueChildSelector.cpp
+  ReferenceEffectController.cpp
+  RemoveCallbackVisitor.cpp
+  RenderTargetManager.cpp
+  Renderer.cpp
+  Rumble.cpp
+  ScrapHeap.cpp
+  Script.cpp
+  ScriptEventSourceHolder.cpp
+  SendHUDMessage.cpp
+  SendUIMessage.cpp
+  Setting.cpp
+  ShadowSceneNode.cpp
+  ShoutAttack.cpp
+  SkillIncrease.cpp
+  Sky.cpp
+  SkyrimVM.cpp
+  SoulsTrapped.cpp
+  Generating Code...
+  Compiling...
+  SourceActionMap.cpp
+  SpellsLearned.cpp
+  Stack.cpp
+  StackFrame.cpp
+  Stream.cpp
+  StreamBase.cpp
+  Sun.cpp
+  Skyrim.cpp
+  TES.cpp
+  TESAIForm.cpp
+  TESActorBase.cpp
+  TESAmmo.cpp
+  TESAudio.cpp
+  TESCamera.cpp
+  TESCameraState.cpp
+  TESClimate.cpp
+  TESCondition.cpp
+  TESContainer.cpp
+  TESDataHandler.cpp
+  TESDescription.cpp
+  Generating Code...
+  Compiling...
+  TESFaction.cpp
+  TESFile.cpp
+  TESForm.cpp
+  TESHavokUtilities.cpp
+  TESHitEvent.cpp
+  TESLeveledList.cpp
+  TESNPC.cpp
+  TESObjectARMA.cpp
+  TESObjectARMO.cpp
+  TESObjectBOOK.cpp
+  TESObjectCELL.cpp
+  TESObjectREFR.cpp
+  TESObjectSTAT.cpp
+  TESObjectWEAP.cpp
+  TESQuest.cpp
+  TESRace.cpp
+  TESSpellList.cpp
+  TESTopic.cpp
+  TESTopicInfo.cpp
+  TESValueForm.cpp
+  Generating Code...
+  Compiling...
+  TESWaterReflections.cpp
+  TESWaterSystem.cpp
+  TESWorldSpace.cpp
+  TaskQueueInterface.cpp
+  ThirdPersonState.cpp
+  ThumbstickEvent.cpp
+  TutorialMenu.cpp
+  TweenMenuCameraState.cpp
+  TypeInfo.cpp
+  UI.cpp
+  UI3DSceneManager.cpp
+  UIBlurManager.cpp
+  UIMessageQueue.cpp
+  UnlinkedTypes.cpp
+  UserEvents.cpp
+  VATSCameraState.cpp
+  ValueChildSelector.cpp
+  Variable.cpp
+  VirtualMachine.cpp
+  WeightedRandomChildSelector.cpp
+  Generating Code...
+  Compiling...
+  WorldSpaceMenu.cpp
+  ZeroFunctionArguments.cpp
+  API.cpp
+  IAT.cpp
+  PCH.cpp
+  InputMap.cpp
+  Interfaces.cpp
+  Logger.cpp
+  RegistrationSet.cpp
+  RegistrationSetUnique.cpp
+  Trampoline.cpp
+  Translation.cpp
+  Generating Code...
+  CommonLibSSE.vcxproj -> D:\a\Hearthcooking\Hearthcooking\build\extern\CommonLibSSE-NG\Release\CommonLibSSE.lib
+  Building Custom Rule D:/a/Hearthcooking/Hearthcooking/CMakeLists.txt
+  cmake_pch.cxx
+  main.cpp
+  Config.cpp
+  Overlay.cpp
+  Scene.cpp
+  Cook.cpp
+  Recipes.cpp
+  Kit.cpp
+  Audio.cpp
+  Menu.cpp
+  Render3D.cpp
+  Ui.cpp
+  Lang.cpp
+  __HearthcookingPlugin.cpp
+  Generating Code...
+  Kitchen.cpp
+     Creating library D:/a/Hearthcooking/Hearthcooking/build/Release/Hearthcooking.lib and object D:/a/Hearthcooking/Hearthcooking/build/Release/Hearthcooking.exp
+  Hearthcooking.vcxproj -> D:\a\Hearthcooking\Hearthcooking\build\Release\Hearthcooking.dll
+  Building Custom Rule D:/a/Hearthcooking/Hearthcooking/CMakeLists.txt
